@@ -1,0 +1,84 @@
+<DOCTYPE html>
+<html lang="en">
+    <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Belajar Hospitality</title>
+<style>
+    body {
+        margin: 0;
+        background: #fdf4f6;
+        color: #3a1f29;
+        font: 16px/1.6 system-ui, sans-serif;}
+        header{background#a8325a;color#fff;text-align:center;padding:28px 16px;font-size:2.4 rem}
+        h1{font:2rem Georgia,serif;margin:0}
+        main{max-width:640px;margin:auto; padding:16px}
+    details,.q{background:#fff;border-radius:10px;padding:12px 16px;margin:10px 0}
+summary{cursor:pointer;font-weight:700}
+.q button{display:block;width:100%;text-align:left;margin:6px 0;padding:10px;border:0;border-radius:6px;background:#f6d9e2;font:inherit;cursor:pointer}
+.q button.b{background:#1e7a4c;color:#fff}
+textarea{width:100%;box-sizing:border-box;min-height:110px;padding:10px;font:inherit}
+</style>
+</head>
+<body>
+<header>🛎️ 🏨 🛏️ 🍽️<h1>Belajar Hospitality</h1><div style="font-size:1rem">Griya Bunga Andini</div></header>
+<main>
+<h2>📖 Penjelasan</h2>
+<div id="materi"></div>
+<h2>🎯 Kuis <span id="skor"></span></h2>
+<div id="kuis"></div>
+<h2>✍️ Esai</h2>
+<div id="esai"></div>
+</main>
+<script>
+const materi=[
+['🤝 Pengertian','Hospitality adalah keramahtamahan: cara menerima, melayani, dan memperhatikan tamu. Intinya hubungan antarmanusia, bukan hanya kamar bersih dan makanan enak.'],
+['🏠 Tiga ranah (Lashley, 2000)','Sosial: menyambut orang di masyarakat. Privat: menjamu tamu di rumah. Komersial: pelayanan berbayar di hotel dan restoran.'],
+['✈️ Ruang lingkup industri','Akomodasi, makanan dan minuman, perjalanan wisata, kapal pesiar, taman hiburan, spa, serta acara dan pameran.'],
+['🧹 Departemen hotel','Front office: reservasi, check-in, check-out. Housekeeping: kebersihan. Food and beverage: makanan dan minuman. Pendukung: pemasaran, keuangan, SDM, teknik, keamanan.'],
+['💨 Karakteristik jasa','Tidak berwujud, dihasilkan dan dinikmati bersamaan, mutunya bisa berbeda (perlu SOP), dan tidak bisa disimpan.'],
+['🎁 Pengalaman tamu (Hemmington, 2007)','Hubungan tuan rumah dengan tamu, kemurahan hati, pelayanan sebagai pertunjukan, kejutan kecil, dan rasa aman.'],
+['⭐ SERVQUAL (Parasuraman dkk., 1988)','Bukti fisik, keandalan, daya tanggap, jaminan, dan empati.'],
+['😊 Sikap dan komunikasi','Ramah, jujur, disiplin, rapi, mampu bekerja sama. Mulai dengan senyum, salam, dan kontak mata. Hargai budaya dan privasi tamu.'],
+['📢 Menangani keluhan','Dengarkan, tunjukkan empati, minta maaf, tawarkan solusi, lakukan segera, pastikan tamu puas. Jangan menyalahkan.']];
+document.getElementById('materi').innerHTML=materi.map(m=>`<details><summary>${m[0]}</summary><p>${m[1]}</p></details>`).join('');
+// [pertanyaan, pilihan, nomor jawaban benar mulai dari 0]
+const soal=[
+['Pelayanan hotel termasuk ranah apa?',['Sosial','Komersial','Privat'],1],
+['Siapa yang menangani check-in?',['Housekeeping','Food and beverage','Front office'],2],
+['Kamar kosong malam ini tidak bisa dijual besok. Artinya jasa…',['Tidak bisa disimpan','Tidak berwujud','Berbeda mutunya'],0],
+['Menyediakan kamar sesuai pesanan adalah contoh…',['Empati','Keandalan','Bukti fisik'],1],
+['Saat tamu mengeluh, apa yang dilakukan pertama?',['Menjelaskan aturan hotel','Mencari siapa yang salah','Mendengarkan tanpa memotong'],2]];
+let benar=0,dijawab=0;
+soal.forEach(([t,p,k],i)=>{
+  const d=document.createElement('div');d.className='q';
+  d.innerHTML=`<b>${i+1}. ${t}</b>`;
+  p.forEach((x,j)=>{
+    const b=document.createElement('button');b.textContent=x;
+    b.onclick=()=>{
+      const semua=d.querySelectorAll('button');
+      semua.forEach(a=>a.disabled=true);
+      semua[k].className='b';semua[k].textContent='✔ '+p[k];
+      if(j===k)benar++;else{b.className='s';b.textContent='✖ '+x;}
+      dijawab++;
+      document.getElementById('skor').textContent=`(${benar}/${dijawab} benar)`;
+    };
+    d.append(b);
+  });
+  document.getElementById('kuis').append(d);
+});
+
+['Menurutmu, mengapa dua hotel dengan fasilitas sama bisa memberi kesan berbeda?',
+'Ceritakan caramu menangani tamu yang mengeluh karena AC kamarnya tidak dingin.'].forEach((t,i)=>{
+  const d=document.createElement('div');d.className='q';
+  d.innerHTML=`<label for="e${i}"><b>${t}</b></label><textarea id="e${i}"></textarea><small></small>`;
+  document.getElementById('esai').append(d);
+  const a=d.querySelector('textarea'),s=d.querySelector('small');
+  const hitung=()=>s.textContent=(a.value.trim()?a.value.trim().split(/\s+/).length:0)+' kata';
+  try{a.value=localStorage.getItem('esai'+i)||''}catch(e){}
+  hitung();
+  a.oninput=()=>{hitung();try{localStorage.setItem('esai'+i,a.value)}catch(e){}};
+});
+</script>
+</body>
+</html>
